@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Local Guide - Chennai</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(rgba(255, 153, 51, 0.8), rgba(19, 136, 8, 0.8), rgba(0, 0, 128, 0.8)), 
+                        url('https://bruziblog.wordpress.com/wp-content/uploads/2017/11/624250932.jpg?w=1400');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid #ff9933;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.4;
+            font-size: 0.9em;
+        }
+        
+        .input-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .input-group input, .input-group select {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #ff9933, #138808);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .result-area {
+            background: #fff;
+            border: 2px solid #eee;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 15px;
+            min-height: 100px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+        
+        .chennai-sticker {
+            width: 150px;
+            height: auto;
+            margin: 20px auto;
+            display: block;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; align-items: center; justify-content: flex-start; margin-bottom: 20px;">
+                <img src="https://ih1.redbubble.net/image.3677544165.3049/flat,750x,075,f-pad,750x1000,f8f8f8.jpg" alt="Chennai Local Guide Logo" style="max-width: 120px; height: auto; border-radius: 10px; margin-right: 20px;">
+                <div>
+                    <h1 style="margin: 0; text-align: left;">🏛️ The Local Guide for நம்ம சென்னை</h1>
+                    <p style="margin: 5px 0 0 0; text-align: left;">Chennai Edition - Your AI-powered local insider</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="feature-grid">
+                <div class="feature-card" onclick="selectFeature('translate')">
+                    <h3><span class="emoji">🗣️</span>Tamil Slang Translator</h3>
+                    <p>Decode Chennai slang and Tamil expressions. Learn what "machan" and "semma" mean in local context.</p>
+                </div>
+                
+                <div class="feature-card" onclick="selectFeature('food')">
+                    <h3><span class="emoji">🍛</span>Food Finder</h3>
+                    <p>Discover authentic South Indian cuisine, from crispy dosas to filter coffee. Get recommendations for street food and traditional meals.</p>
+                </div>
+                
+                <div class="feature-card" onclick="selectFeature('traffic')">
+                    <h3><span class="emoji">🚦</span>Traffic Intel</h3>
+                    <p>Navigate Chennai's busy roads with insights about OMR traffic, monsoon delays, and local transportation tips.</p>
+                </div>
+                
+                <div class="feature-card" onclick="selectFeature('insight')">
+                    <h3><span class="emoji">🏛️</span>Local Insights</h3>
+                    <p>Understand Chennai's culture, weather patterns, festivals, and local etiquette. Get insights about monsoons, Tamil traditions, and city life.</p>
+                </div>
+            </div>
+            
+            <div class="input-section">
+                <h3 id="sectionTitle">Try The Local Guide</h3>
+                
+                <div class="input-group">
+                    <input type="text" id="userInput" placeholder="Ask me anything about Chennai - slang, food, traffic, culture..." style="flex: 3;" />
+                    <button class="btn" onclick="processQuery()">Get Local Intel</button>
+                </div>
+                
+                <div id="result" class="result-area">
+                    Welcome! Ask me about Chennai slang, food spots, traffic, or local culture.
+                    
+Examples:
+• "That's semma machan" (slang translation)
+• "street food" (food recommendations)  
+• "OMR traffic" (traffic conditions)
+• "monsoon season" (local insights)
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Simulated local guide responses (in a real app, this would call the Python backend)
+        const localGuideData = {
+            slang: {
+                "machan": "Friend, buddy (Tamil slang widely used)",
+                "semma": "Awesome, excellent (Tamil: செம்ம)",
+                "vera level": "Next level, amazing",
+                "scene illa": "Not happening, no chance",
+                "mass": "Cool, stylish, impressive",
+                "gethu": "Swag, attitude, style",
+                "mokka": "Boring, lame, not good",
+                "thala": "Leader, boss (often refers to Dhoni/Ajith)",
+                "thalaivar": "The Leader (refers to Rajinikanth)",
+                "kutty": "Small, little one (affectionate term)",
+                "anna": "Elder brother (respectful address)",
+                "akka": "Elder sister (respectful address)"
+            },
+            
+            foods: [
+                "Idli & Sambar (இட்லி & சாம்பார்): Steamed rice cakes with lentil curry, breakfast staple",
+                "Dosa (தோசை): Crispy crepe made from fermented rice batter, various types",
+                "Filter Coffee (பில்டர் காபி): Strong South Indian coffee served in steel tumblers",
+                "Chettinad Chicken (செட்டிநாடு சிக்கன்): Spicy chicken curry from Chettinad region",
+                "Vada (வடை): Deep-fried savory donuts, usually served with sambar",
+                "Pongal (பொங்கல்): Rice and lentil dish, comfort food especially during festivals"
+            ],
+            
+            foodSpots: [
+                "T. Nagar: Shopping district with amazing street food and filter coffee",
+                "Marina Beach: Sundal (boiled legumes), corn, and evening snacks",
+                "Mylapore: Traditional South Indian breakfast spots and filter coffee",
+                "Pondy Bazaar: Street food paradise, especially for chaats and sweets",
+                "Besant Nagar: Beach-side snacks and modern cafes"
+            ]
+        };
+        
+        function selectFeature(feature) {
+            const titleElement = document.getElementById('sectionTitle');
+            const inputElement = document.getElementById('userInput');
+            
+            switch(feature) {
+                case 'translate':
+                    titleElement.textContent = '🗣️ Tamil Slang Translator';
+                    inputElement.placeholder = 'Type Tamil slang like "semma machan" or "vera level"...';
+                    break;
+                case 'food':
+                    titleElement.textContent = '🍛 Food Finder';
+                    inputElement.placeholder = 'Ask about "idly", "dosa", "filter coffee", or "street food"...';
+                    break;
+                case 'traffic':
+                    titleElement.textContent = '🚦 Traffic Intel';
+                    inputElement.placeholder = 'Ask about "OMR traffic", "metro", or "rush hour"...';
+                    break;
+                case 'insight':
+                    titleElement.textContent = '🏛️ Local Insights';
+                    inputElement.placeholder = 'Ask about "monsoon", "festivals", or "culture"...';
+                    break;
+            }
+            
+            // Focus the input field
+            inputElement.focus();
+        }
+        
+        function processQuery() {
+            const input = document.getElementById('userInput').value.toLowerCase();
+            const resultArea = document.getElementById('result');
+            
+            let response = "";
+            
+            // Auto-detect query type based on keywords
+            if (input.includes('machan') || input.includes('semma') || input.includes('vera level') || 
+                input.includes('mass') || input.includes('gethu') || input.includes('thala') || 
+                input.includes('anna') || input.includes('akka') || input.includes('translate')) {
+                response = translateSlang(input);
+            } else if (input.includes('food') || input.includes('eat') || input.includes('dosa') || 
+                       input.includes('idli') || input.includes('idly') || input.includes('coffee') || 
+                       input.includes('restaurant') || input.includes('vada') || input.includes('sambar') || 
+                       input.includes('pongal') || input.includes('chettinad')) {
+                response = getFoodRecommendations(input);
+            } else if (input.includes('traffic') || input.includes('omr') || input.includes('road') || 
+                       input.includes('transport') || input.includes('metro') || input.includes('bus')) {
+                response = getTrafficInfo(input);
+            } else if (input.includes('weather') || input.includes('monsoon') || input.includes('culture') || 
+                       input.includes('festival') || input.includes('season') || input.includes('etiquette')) {
+                response = getLocalInsight(input);
+            } else {
+                // Default: try to find the best match or provide general help
+                response = "I can help you with:\n\n" +
+                          "🗣️ Tamil Slang: Try 'semma machan' or 'vera level'\n" +
+                          "🍛 Food: Ask about 'dosa', 'filter coffee', or 'street food'\n" +
+                          "🚦 Traffic: Ask about 'OMR traffic' or 'metro'\n" +
+                          "🏛️ Culture: Ask about 'monsoon', 'festivals', or 'etiquette'\n\n" +
+                          "Just type naturally - I'll understand what you're looking for!";
+            }
+            
+            resultArea.textContent = response;
+        }
+        
+        function translateSlang(text) {
+            let translations = [];
+            const lowerText = text.toLowerCase();
+            
+            for (let [slang, meaning] of Object.entries(localGuideData.slang)) {
+                if (lowerText.includes(slang.toLowerCase())) {
+                    translations.push(`'${slang}' = ${meaning}`);
+                }
+            }
+            
+            // Check for partial matches and common variations
+            if (lowerText.includes('machan') || lowerText.includes('macha')) {
+                translations.push("'machan' = Friend, buddy (Tamil slang widely used)");
+            }
+            if (lowerText.includes('semma')) {
+                translations.push("'semma' = Awesome, excellent (Tamil: செம்ம)");
+            }
+            if (lowerText.includes('vera level')) {
+                translations.push("'vera level' = Next level, amazing");
+            }
+            if (lowerText.includes('mass')) {
+                translations.push("'mass' = Cool, stylish, impressive");
+            }
+            if (lowerText.includes('gethu')) {
+                translations.push("'gethu' = Swag, attitude, style");
+            }
+            if (lowerText.includes('thala')) {
+                translations.push("'thala' = Leader, boss (often refers to Dhoni/Ajith)");
+            }
+            if (lowerText.includes('anna')) {
+                translations.push("'anna' = Elder brother (respectful address)");
+            }
+            if (lowerText.includes('akka')) {
+                translations.push("'akka' = Elder sister (respectful address)");
+            }
+            
+            // Remove duplicates
+            translations = [...new Set(translations)];
+            
+            if (translations.length > 0) {
+                return "🗣️ Tamil slang translations found:\n" + translations.join('\n');
+            } else {
+                return "No local slang detected. Try phrases like:\n• 'semma machan' (awesome friend)\n• 'vera level mass' (next level cool)\n• 'gethu anna' (stylish brother)";
+            }
+        }
+        
+        function getFoodRecommendations(preference) {
+            if (preference.includes('street') || preference.includes('quick')) {
+                return "🍛 Street Food Spots:\n" + localGuideData.foodSpots.join('\n');
+            } else {
+                return "🍽️ Must-Try Local Foods:\n" + localGuideData.foods.join('\n');
+            }
+        }
+        
+        function getTrafficInfo(location) {
+            const now = new Date();
+            const hour = now.getHours();
+            const day = now.getDay();
+            
+            let traffic = "Light";
+            let advice = [];
+            
+            if ((hour >= 8 && hour <= 10) || (hour >= 17 && hour <= 20)) {
+                if (day >= 1 && day <= 5) {
+                    traffic = "Heavy";
+                    advice.push("🚨 Rush hour traffic - expect delays");
+                }
+            }
+            
+            if (location.toLowerCase().includes('omr')) {
+                traffic = "Very Heavy";
+                advice.push("🚨 OMR (IT corridor) - always congested during office hours");
+            }
+            
+            let result = `🚦 Traffic Level: ${traffic}\n`;
+            if (advice.length > 0) {
+                result += advice.join('\n') + '\n';
+            }
+            
+            result += "\n📋 Transportation Tips:\n";
+            result += "• MTC Buses: Extensive network but can be crowded\n";
+            result += "• Chennai Metro: Clean and efficient for covered routes\n";
+            result += "• Auto Rickshaws: Negotiate fare beforehand\n";
+            result += "• Parking: ₹10-30/hour in commercial areas";
+            
+            return result;
+        }
+        
+        function getLocalInsight(topic) {
+            if (topic.includes('weather') || topic.includes('monsoon') || topic.includes('season')) {
+                return "🌧️ Chennai Weather & Seasons:\n" +
+                       "• Summer (Mar-Jun): Hot and humid, 35-42°C, power cuts common\n" +
+                       "• Monsoon (Jun-Sep): Heavy rains, flooding in low-lying areas\n" +
+                       "• Post-Monsoon (Oct-Dec): Pleasant weather, festival season\n" +
+                       "• Winter (Dec-Feb): Mild and comfortable, 20-30°C, best time to visit\n" +
+                       "• Cyclone Season: October-December, coastal areas affected";
+            } else if (topic.includes('culture') || topic.includes('etiquette') || topic.includes('festival')) {
+                return "🏛️ Cultural Tips & Festivals:\n" +
+                       "• Greet elders with 'Vanakkam' with folded hands\n" +
+                       "• Remove footwear before entering homes and temples\n" +
+                       "• Respect Tamil language - locals appreciate effort to speak Tamil\n" +
+                       "• Pongal (January): Tamil harvest festival, major celebration\n" +
+                       "• Chennai Music Season (Dec-Jan): World's largest classical music festival\n" +
+                       "• Strong Tamil pride and cultural identity\n" +
+                       "• Filter coffee culture is serious business";
+            } else if (topic.includes('food') || topic.includes('eat')) {
+                return "🍛 Food Culture:\n" +
+                       "• Breakfast: Idli, dosa, vada with sambar and chutney\n" +
+                       "• Filter coffee is a daily ritual, served in steel tumblers\n" +
+                       "• Banana leaf meals are traditional and eco-friendly\n" +
+                       "• Chettinad cuisine is famous for spicy flavors\n" +
+                       "• Street food: Marina Beach sundal, Pondy Bazaar chaats";
+            } else {
+                return "Ask me about:\n• 'weather' or 'monsoon' - Chennai seasons and climate\n• 'culture' or 'festival' - Tamil traditions and etiquette\n• 'food' - Local cuisine and dining culture\n\nOr just type any topic you're curious about!";
+            }
+        }
+        
+        // Allow Enter key to submit
+        document.getElementById('userInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                processQuery();
+            }
+        });
+    </script>
+</body>
+</html>
